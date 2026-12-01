@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فريق الشريهد للذكاء الاصطناعي</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--line:#26334f;--txt:#f3f6ff;--muted:#aab6cf;--accent:#65d6c4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d19,#101a30);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px}header,.card{background:#141c30;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+h1{margin:0 0 8px;font-size:26px}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.member{padding:14px;border:1px solid var(--line);border-radius:14px;background:#10182a}
+.member b{display:block;margin-bottom:7px;color:var(--accent)}label{display:block;margin:10px 0 6px;color:var(--muted)}
+input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line);background:#0c1425;color:var(--txt);width:100%}
+button{background:#1d776f;border:0;font-weight:bold;cursor:pointer;margin-top:10px}
+.task{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.task small{color:var(--muted)}.actions{display:flex;gap:8px}.actions button{width:auto;flex:1}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
+</style></head>
+<body><main>
+<header><h1>فريق الشريهد للذكاء الاصطناعي</h1><p>مقر عملك لإدارة المشاريع والمهام. أنت رئيس الفريق وصاحب القرار النهائي، ولا تُعتمد أي مهمة قبل موافقتك.</p></header>
+<section class="card"><h2>أعضاء الفريق</h2><div class="grid">
+<div class="member"><b>مدير الفريق</b>تنظيم العمل وتوزيع المهام ومتابعة الإنجاز</div>
+<div class="member"><b>مدير المشاريع</b>تخطيط المشاريع ومتابعة التنفيذ</div>
+<div class="member"><b>المهندس التقني</b>البرمجة والتطوير وحل المشكلات التقنية</div>
+<div class="member"><b>خبير المال</b>الحسابات والميزانيات والتقارير المالية</div>
+<div class="member"><b>خبير التسويق</b>الإعلانات والتسويق وجذب العملاء</div>
+<div class="member"><b>الباحث</b>البحث وجمع المعلومات</div>
+<div class="member"><b>مراقب الجودة</b>الفحص والتدقيق قبل اعتماد العمل</div>
+</div></section>
+<section class="card"><h2>إضافة مشروع</h2><label>اسم المشروع</label><input id="project" placeholder="اكتب اسم المشروع"><button onclick="addProject()">إضافة المشروع</button><div id="projects"></div></section>
+<section class="card"><h2>إضافة مهمة للفريق</h2><label>وصف المهمة</label><input id="task" placeholder="ما المطلوب إنجازه؟"><label>المسؤول</label><select id="owner"><option>مدير الفريق</option><option>مدير المشاريع</option><option>المهندس التقني</option><option>خبير المال</option><option>خبير التسويق</option><option>الباحث</option><option>مراقب الجودة</option></select><button onclick="addTask()">إرسال للمراجعة والموافقة</button><div id="tasks"></div></section>
+<footer>نسخة أولية محلية: تحفظ البيانات في هذا المتصفح على هذا الجهاز. لا يوجد حتى الآن اتصال فعلي بنماذج ذكاء اصطناعي أو تنفيذ آلي.</footer>
+</main>
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem(k)||"[]"),put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function addProject(){let x=document.getElementById('project'),v=x.value.trim();if(!v)return;let a=get('projects');a.push(v);put('projects',a);x.value='';render()}
+function addTask(){let x=document.getElementById('task'),v=x.value.trim();if(!v)return;let a=get('tasks');a.push({name:v,owner:document.getElementById('owner').value,ok:false});put('tasks',a);x.value='';render()}
+function approve(i){let a=get('tasks');a[i].ok=true;put('tasks',a);render()}
+function removeTask(i){let a=get('tasks');a.splice(i,1);put('tasks',a);render()}
+function render(){document.getElementById('projects').innerHTML=get('projects').map(x=>`<div class="task">${x}</div>`).join('');document.getElementById('tasks').innerHTML=get('tasks').map((t,i)=>`<div class="task"><b>${t.name}</b><br><small>المسؤول: ${t.owner} — الحالة: ${t.ok?'تمت الموافقة':'بانتظار موافقتك'}</small><div class="actions">${t.ok?'':`<button onclick="approve(${i})">موافقة</button>`}<button onclick="removeTask(${i})">حذف</button></div></div>`).join('')}
+render();
+</script></body></html>
